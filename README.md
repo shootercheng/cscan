@@ -14,6 +14,14 @@ High-performance Linux disk usage scanner that outputs the `disk`-compatible `sc
 - Compatible `[File]:path,size` and `[Folder]:path,size` records
 - Symlinks are not followed
 
+## Platform support
+
+cscan is designed for Linux only. It uses Linux-specific APIs such as `getdents64`, `statx`, and `openat2`.
+
+It supports Linux on any CPU architecture that can compile it with a C11 compiler and the standard Linux development headers. The binary is optimized for the architecture of the build machine with `-march=native`; rebuild it on the target architecture when deploying to a different CPU architecture.
+
+An older Linux kernel may lack the `statx` or `openat2` interfaces. `openat2` is optional for basic traversal, but `statx` is required for full metadata and allocated-size reporting.
+
 ## Build
 
 ```bash
