@@ -10,9 +10,9 @@ printf 'small' > "$tmp/tree/small.txt"
 
 ./cscan --quiet --all --threshold 512KB --output "$tmp/scan.txt" "$tmp/tree" >/dev/null
 
-grep -F "[FILE]:$tmp/tree/sub/large.bin,1MB" "$tmp/scan.txt"
-grep -F "[FILE_DIR]:$tmp/tree/sub,1MB" "$tmp/scan.txt"
-grep -F "[FILE_DIR]:$tmp/tree,1MB" "$tmp/scan.txt"
+grep -F "[File]:$tmp/tree/sub/large.bin,1MB" "$tmp/scan.txt"
+grep -F "[Folder]:$tmp/tree/sub,1MB" "$tmp/scan.txt"
+grep -F "[Folder]:$tmp/tree,1MB" "$tmp/scan.txt"
 
 if grep -F "$tmp/tree/small.txt" "$tmp/scan.txt" >/dev/null; then
   echo "small file was not expected" >&2

@@ -9,7 +9,7 @@ High-performance Linux disk usage scanner that outputs the `disk`-compatible `sc
 - Bulk directory traversal with `openat2(RESOLVE_NO_XDEV)` mount-boundary protection
 - Actual allocated disk size from `stx_blocks * 512`
 - Thread pool for parallel directory scanning
-- Compatible `[FILE]:path,size` and `[FILE_DIR]:path,size` records
+- Compatible `[File]:path,size` and `[Folder]:path,size` records
 - Symlinks are not followed
 
 ## Build
@@ -36,8 +36,8 @@ Supported threshold suffixes: `B`, `KB`, `MB`, `GB`, and `TB`.
 ## Output
 
 ```text
-[FILE_DIR]:/data/videos,8.50GB
-[FILE]:/data/videos/movie.mkv,8.50GB
+[Folder]:/data/videos,8.50GB
+[File]:/data/videos/movie.mkv,8.50GB
 ```
 
 By default, entries are written to both `scan.txt` and stdout. Use `--quiet` to disable stdout.

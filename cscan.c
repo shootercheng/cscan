@@ -47,11 +47,28 @@ struct open_how {
     uint64_t resolve;
 };
 
+typedef struct dir_state DirState;
+
+typedef enum result_kind {
+    RESULT_FILE,
+    RESULT_DIRECTORY,
+} ResultKind;
+
+typedef struct result_item {
+    ResultKind kind;
+    char *path;
+    uint64_t size;
+    DirState *directory;
+    struct result_item *next;
+} ResultItem;
+
 typedef struct dir_state {
     char *path;
     struct dir_state *parent;
     _Atomic uint64_t size;
     _Atomic uint32_t remaining;
+    struct result_item *items;
+    struct result_item *items_tail;
 } DirState;
 
 typedef struct task {
@@ -319,7 +336,7 @@ static void dir_ready(DirState *state)
 {
     if (state->parent) {
         if (atomic_load(&state->size) >= threshold_bytes)
-            emit_entry("FILE_DIR", state->path, atomic_load(&state->size));
+            emit_entry("Folder", state->path, atomic_load(&state->size));
 
         atomic_fetch_add(&state->parent->size, atomic_load(&state->size));
         uint32_t remaining =
@@ -330,7 +347,7 @@ static void dir_ready(DirState *state)
         free(state);
     } else {
         if (atomic_load(&state->size) >= threshold_bytes)
-            emit_entry("FILE_DIR", state->path, atomic_load(&state->size));
+            emit_entry("Folder", state->path, atomic_load(&state->size));
     }
 }
 
@@ -418,7 +435,7 @@ static void scan_task(Task task)
                 if (result == 0) {
                     uint64_t size = stx.stx_blocks * 512;
                     if (size >= threshold_bytes)
-                        emit_entry("FILE", child_path, size);
+                        emit_entry("File", child_path, size);
                     direct_size += size;
                 }
             }
